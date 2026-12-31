@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>甲蟲飼養日記圖鑑</title>
-<meta name="claude:search" content="兜蟲與鍬形蟲的物種、亞種圖鑑，加上個人飼養日記。可以搜尋學名與中文名，標記想養、飼養中、養過，建立每隻蟲的資料並為同種多隻編號，記錄換土、體重、化蛹、羽化、產卵並附照片。頁首有一個生態箱，裡面有一隻會走動的長戟大兜蟲。Beetle breeding log, stag beetle and rhinoceros beetle checklist, insect collection tracker.">
+<meta name="claude:search" content="兜蟲與鍬形蟲的物種、亞種圖鑑，加上個人飼養日記。可以搜尋學名與中文名，標記想養、飼養中、養過，建立每隻蟲的資料並為同種多隻編號，記錄換土、體重、化蛹、羽化、產卵並附照片。頁首有一個生態箱，裡面有一隻會走動的甲蟲，可以自己選種類。Beetle breeding log, stag beetle and rhinoceros beetle checklist, insect collection tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3"></head><body>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14452f"><meta name="apple-mobile-web-app-title" content="甲蟲日記">
+<link rel="stylesheet" href="style.css?v=5"></head><body>
 <header class="band"><div class="wrap top">
 <div><h1>甲蟲飼養日記圖鑑</h1>
 <dl id="stats"></dl></div>
-<div id="tank"><svg id="tankSvg" role="img" aria-label="生態箱裡有一根樹枝，一隻長戟大兜蟲在裡面走動"></svg><p><span>點牠會舉角，點別處牠會走過去</span><button id="tankBtn" type="button">讓牠休息</button></p></div></div>
+<div id="tank"><svg id="tankSvg" role="img" aria-label="生態箱裡有一根樹枝，一隻長戟大兜蟲在裡面走動"></svg><label>生態箱裡養的蟲<select id="tankPick"><optgroup label="兜蟲"><option value="Dynastes hercules">長戟大兜蟲</option><option value="Dynastes neptunus">海神大兜蟲</option><option value="Dynastes grantii">美西白兜蟲</option><option value="Trypoxylus dichotomus">獨角仙</option><option value="Megasoma elephas">毛象大兜蟲</option><option value="Megasoma actaeon">亞克提恩象兜蟲</option><option value="Chalcosoma chiron">高卡薩斯南洋大兜蟲</option><option value="Eupatorus gracilicornis">五角大兜蟲</option><option value="Golofa porteri">波特豎角兜蟲</option></optgroup><optgroup label="鍬形蟲"><option value="Serrognathus titanus">扁鍬形蟲</option><option value="Dorcus hopei">中國大鍬形蟲</option><option value="Lucanus formosanus">台灣深山鍬形蟲</option><option value="Prosopocoilus girafa">長頸鹿鋸鍬形蟲</option><option value="Cyclommatus metallifer">美他利佛細身赤鍬形蟲</option><option value="Phalacrognathus muelleri">彩虹鍬形蟲</option><option value="Allotopus rosenbergi">羅森伯基黃金鬼鍬形蟲</option></optgroup></select></label></div></div>
 <nav class="wrap" aria-label="主要頁面"><a href="#atlas">圖鑑</a><a href="#mine">我的蟲</a><a href="#diary">日記</a></nav></header>
 <p id="notice" class="wrap" role="status">正在讀取你的紀錄…</p>
 <main class="band"><div class="wrap">
@@ -20,7 +21,7 @@
  <label>屬<select id="gen"><option value="">全部</option></select></label>
  <label>狀態<select id="st"><option value="">全部</option><option value="now">飼養中</option><option value="done">養過</option><option value="want">想養</option><option value="none">還沒養過</option></select></label>
  <label class="tick"><input id="sub" type="checkbox">只看有亞種的</label></form>
- <div class="line"><p id="count"></p><button id="addTax" type="button">新增圖鑑沒有的種類</button></div>
+ <div class="line"><p id="count"></p><span class="acts"><button id="clr" type="button" hidden>清除搜尋</button><button id="addTax" type="button">新增圖鑑沒有的種類</button></span></div>
  <div id="grid" class="grid"></div><button id="more" type="button" class="wide">再看 60 種</button>
 </section>
 <section id="v-mine" hidden>
@@ -37,4 +38,4 @@
 <footer class="band"><div class="wrap"><p>分類名錄以 Catalogue of Life 為主，加上 iNaturalist 與飼養圈常用的亞種；中文名取自 GBIF、台灣物種名錄與中國生物物種名錄等公開資料；標「暫譯」的沒有查到通行中文名，是依學名含義、產地、人名或讀音翻的，可以在種類頁自己改。大部分屬名同樣是暫譯。<span id="total"></span>圖片是參考實物照片畫的雄蟲插圖：常見種類個別繪製，其餘用同屬或同族的代表樣貌，不能當鑑定依據；換上自己的照片後會取代它。</p></div></footer>
 <dialog id="dlg" aria-labelledby="dt1"><div id="body"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="draw.js?v=3"></script><script src="tank.js?v=3"></script><script src="store.js?v=3"></script><script src="app.js?v=3"></script></body></html>
+<script src="draw.js?v=5"></script><script src="tank.js?v=5"></script><script src="store.js?v=5"></script><script src="app.js?v=5"></script></body></html>

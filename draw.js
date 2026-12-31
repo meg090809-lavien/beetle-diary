@@ -202,18 +202,35 @@ function side(o){const e=o.e,p=o.p,c=o.hc,l=o.l||'#15100f',hh=(a,t)=>horn(a,t,c,
  const leg=(q,far)=>`<g fill="${far?'#0f0b0a':l}" ${far?'opacity=".75"':''} stroke="#0004" stroke-width=".5"><path d="${taper([[...q[0],11],[...q[1],7]])}${taper([[...q[1],6],[...q[2],7]],[[.45,1,5,3],[.9,1,6,3]])}"/><path d="M${q[2]}L${q[3]}" stroke="${far?'#0f0b0a':l}" stroke-width="3.6" stroke-dasharray="6 1.6"/><path d="M${q[3]}l6 3M${q[3]}l2 7" stroke="${l}" stroke-width="1.7" fill="none"/></g>`;
  const Lg=[[[28,12],[44,28],[62*k,50*k],[84*k,58*k]],[[-8,14],[8,36],[2,62],[14,84]],[[-34,16],[-38,40],[-62,60],[-78,80]]],far=Lg.map(q=>q.map((a,i)=>i?[a[0]+13,a[1]-4]:a));
  const H={
- hercules:[hp([[14,-24,26],[52,-50,19],[104,-50,13],[150,-30,9],[172,-12,3]],[[1.9,1,9,4,5]])+`<path d="M46 -33Q100 -38 146 -20" fill="none" stroke="#c9782c" stroke-width="4" stroke-dasharray="1.4 1.2" opacity=".9"/>`,hh([[46,2,17],[82,11,12],[116,3,9],[138,-20,3]],[[1.15,-1,8,2,5],[1.95,-1,8,2,4]]),178],
- neptunus:[hp([[14,-24,22],[54,-54,14],[110,-58,10],[158,-38,7],[180,-18,2]],[[1.15,1,8,4]])+hp([[24,-14,12],[52,-30,8],[70,-34,2]]),hh([[46,2,16],[86,10,11],[126,-2,8],[150,-32,2]],[[1,-1,6,2],[1.6,-1,7,2],[2.1,-1,6,2]]),186],
- satanas:[hp([[14,-24,24],[46,-48,17],[86,-50,13],[116,-36,4]],[])+`<path d="M44 -32Q80 -38 108 -30" fill="none" stroke="#a8622c" stroke-width="7" stroke-dasharray="1.4 1.2"/>`,hh([[46,2,17],[78,8,12],[102,-6,9],[112,-30,3]],[[1.3,-1,6,2]]),128],
- tityus:[hp([[14,-24,22],[42,-44,14],[72,-46,10],[96,-34,3]])+hp([[26,-14,9],[44,-24,3]])+`<path d="M42 -33Q66 -38 88 -32" fill="none" stroke="#c98a3c" stroke-width="4" stroke-dasharray="1.4 1.2"/>`,hh([[46,2,14],[70,8,10],[90,-2,7],[98,-22,2]]),108],
- grantii:[hp([[14,-24,22],[48,-48,14],[90,-50,10],[126,-34,3]])+hp([[26,-14,9],[46,-26,3]])+`<path d="M46 -37Q84 -42 116 -34" fill="none" stroke="#c98a3c" stroke-width="4" stroke-dasharray="1.4 1.2"/>`,hh([[46,2,14],[78,9,10],[108,-2,7],[120,-24,2]],[[1.6,-1,5,2]]),134],
+ hercules:[hp([[14,-24,30],[52,-54,22],[106,-56,16],[154,-34,11],[178,-10,3]],[[1.9,1,11,5,6]]),hh([[46,2,19],[82,11,14],[118,4,11],[142,-22,3]],[[1.15,-1,9,2,6],[1.95,-1,9,2,5]]),184],
+ neptunus:[hp([[14,-24,24],[54,-64,14],[114,-72,10],[166,-54,7],[194,-28,2]],[[1.15,1,8,4]])+hp([[18,-24,15],[46,-50,9],[74,-54,2]])+hp([[26,-10,17],[58,-30,11],[84,-32,2]]),hh([[46,2,16],[86,10,11],[126,-2,8],[150,-32,2]],[[1,-1,8,2],[1.6,-1,8,2],[2.1,-1,7,2]]),198],
+ satanas:[hp([[14,-24,24],[46,-48,17],[86,-50,13],[116,-36,4]],[]),hh([[46,2,17],[78,8,12],[102,-6,9],[112,-30,3]],[[1.3,-1,6,2]]),128],
+ tityus:[hp([[14,-24,22],[42,-44,14],[72,-46,10],[96,-34,3]])+hp([[26,-14,9],[44,-24,3]]),hh([[46,2,14],[70,8,10],[90,-2,7],[98,-22,2]]),108],
+ grantii:[hp([[14,-24,22],[48,-48,14],[90,-50,10],[126,-34,3]])+hp([[26,-14,9],[46,-26,3]]),hh([[46,2,14],[78,9,10],[108,-2,7],[120,-24,2]],[[1.6,-1,5,2]]),134],
  golofa:[hp([[22,-26,13],[30,-58,6],[34,-92,5],[40,-116,8],[42,-124,5]]),hh([[48,-2,11],[70,-24,6],[76,-60,5],[66,-100,2]],[[.9,-1,4],[1.2,-1,4],[1.5,-1,4],[1.8,-1,4],[2.1,-1,4]]),100],
  augo:[hp([[14,-22,28],[46,-42,20],[80,-46,12],[104,-40,3]],[[1.5,1,9,6,5]]),hh([[46,2,17],[76,4,13],[96,-14,9],[100,-38,3]],[[1.5,-1,8,2]]),116],
+  dicho:[hp([[24,-22,17],[42,-44,11],[54,-56,8]])+hp([[52,-53,8],[66,-56,6],[78,-50,2]])+hp([[52,-53,8],[56,-66,6],[62,-76,2]]),hh([[42,4,18],[72,4,14],[102,-16,12],[118,-44,11]])+hh([[116,-38,11],[134,-50,9],[156,-54,3]],[[.9,-1,11,7,6]])+hh([[116,-38,11],[112,-64,9],[100,-84,3]],[[.9,1,11,7,6]]),154],
+ elephas:[hp([[28,-8,24],[52,-22,15],[70,-38,3]]),hh([[42,4,24],[78,6,18],[110,-10,16],[130,-34,14]],[[1,-1,6,4]])+hh([[128,-28,14],[148,-46,11],[168,-54,3]])+hh([[128,-28,14],[126,-54,11],[114,-76,3]]),164],
+ actaeon:[hp([[26,-10,32],[60,-30,21],[92,-52,4]])+hp([[14,-26,22],[34,-46,13],[50,-62,3]]),hh([[42,4,24],[74,8,19],[100,-2,16],[114,-20,13]])+hh([[112,-16,13],[130,-30,10],[146,-36,3]])+hh([[112,-16,13],[112,-38,10],[102,-54,3]]),146],
+ chiron:[`<g opacity=".72">${hp([[14,-26,20],[42,-70,13],[88,-86,10],[128,-74,7],[148,-54,2]])}</g>`+hp([[24,-26,16],[48,-42,9],[68,-46,2]])+hp([[14,-14,26],[46,-44,17],[92,-52,12],[132,-34,8],[150,-10,2]]),hh([[42,4,19],[78,8,14],[114,-6,11],[138,-38,2]],[[1.5,-1,10,3,6]]),156],
+ five:[hp([[6,-24,15],[14,-58,10],[34,-88,7],[56,-100,2]])+hp([[14,-24,15],[34,-62,10],[62,-82,7],[84,-86,2]])+hp([[26,-14,17],[54,-42,11],[84,-54,7],[104,-52,2]]),hh([[42,4,15],[76,-2,11],[104,-30,8],[114,-74,2]]),116],
+ xylo:[hp([[14,-22,22],[46,-42,14],[78,-46,9]]),hh([[42,4,15],[74,2,11],[100,-14,9]]),122],
  enema:[hp([[14,-22,28],[42,-40,19],[70,-46,13],[86,-44,7]],[[2.7,1,7,6],[2.7,-1,7,6]]),hh([[46,2,16],[72,-4,12],[86,-30,8],[78,-62,2]]),104]}[o.kind];
  const s=(o.bare?'':far.map(q=>leg(q,1)).join(''))+`<path d="M-88 8Q-40 34 40 14L30 4H-80Z" fill="${l}"/><g class="hd">`+H[1]+`<path d="M36 -12Q56 -12 62 2Q60 14 42 14Z" fill="${c}"/><circle cx="54" cy="4" r="3.6" fill="#0a0806"/><circle cx="55" cy="3" r="1" fill="#fff9"/><path d="M58 9l12 6l6 -2M70 15l5 4" stroke="${l}" stroke-width="2.4" fill="none"/></g>`
- +`<path d="${W}" fill="${e}"/>${spots}<path d="${W}" fill="url(#bv)"/><path d="M-90 -8Q-50 -38 -8 -32" fill="none" stroke="#fff" stroke-width="${o.gloss?6:4}" opacity="${o.gloss?.28:.2}" stroke-linecap="round"/><path d="M-94 8Q-40 18 2 9" fill="none" stroke="#0007" stroke-width="2"/>`
- +H[0]+`<path d="${T}" fill="${p}"/><path d="${T}" fill="url(#bv)"/><path d="M10 -31Q24 -36 36 -22" fill="none" stroke="#fff" stroke-width="4" opacity=".28" stroke-linecap="round"/>`+(o.bare?'':Lg.map(q=>leg(q)).join(''));
+ +`<g transform="translate(0 14) scale(1 ${o.fat||1}) translate(0 -14)"><path d="${W}" fill="${e}"/>${skin(o,W)}${spots}<path d="${W}" fill="url(#bv)"/><path d="M-90 -8Q-50 -38 -8 -32" fill="none" stroke="#fff" stroke-width="${o.gloss?6:4}" opacity="${o.gloss?.28:.2}" stroke-linecap="round"/><path d="M-94 8Q-40 18 2 9" fill="none" stroke="#0007" stroke-width="2"/>`
+ +'</g>'+H[0]+`<path d="${T}" fill="${p}"/>${o.tex?skin({...o,met2:0},T,1):''}<path d="${T}" fill="url(#bv)"/><path d="M10 -31Q24 -36 36 -22" fill="none" stroke="#fff" stroke-width="4" opacity=".28" stroke-linecap="round"/>`+(o.bare?'':Lg.map(q=>leg(q)).join(''));
  return[s,H[2]]}
+/* 鍬形蟲側面：身體扁、頭大，大顎往前伸；遠側那支畫在後面稍高的位置 */
+// 斜上方的視角：把俯視的大顎轉成朝前，近側在下、遠側在上
+const jaw=(m,side,z)=>{const[q,t]=M[m];return[q.map(a=>[n1(58-a[1]*z),n1(-5+side*a[0]*.72),n1(a[2]*1.05)]),t.map(a=>[a[0],a[1]*side,a[2]*1.05,a[3]||0,a[4]||4])]};
+// 翅鞘質感：金毛、皺紋、金屬色帶
+function skin(o,W,th){let x='';if(o.met2)x+=`<path d="${W}" fill="${o.met2}" opacity=".8" mask="url(#mk)"/>`;
+ if(o.met)x+=`<path d="${th?'M10 -19Q21 -25 32 -18':'M-82 -15Q-48 -31 -14 -21'}" fill="none" stroke="${o.met}" stroke-width="9" stroke-linecap="round" opacity=".3"/><path d="${th?'M13 -20Q21 -24 29 -19':'M-74 -18Q-48 -30 -20 -23'}" fill="none" stroke="${o.met}" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+ if(o.tex){let d='';for(let i=0;i<(o.tex==='grain'?2.2:1)*(th?16:44);i++){const px=th?4+rnd(i)*38:-92+rnd(i)*88,py=(th?-26:-30)+rnd(i+31)*34+(th?0:Math.abs(px+46)*.16);d+=o.tex==='hair'?`M${n1(px)} ${n1(py)}l-6 2.4`:`M${n1(px)} ${n1(py)}h.6`}x+=`<path d="${d}" fill="none" stroke="${o.texc||'#fff'}" stroke-width="${o.tex==='hair'?1.5:2.4}" opacity="${o.tex==='hair'?.75:.2}" stroke-linecap="round"/>`}return x}
+function stagSide(o,j){const e=o.e,p=o.p||e,c=o.hc||p,mc=o.mc||c,l=o.l||'#15100f',z=o.jz||1,near=jaw(j,1,z),far=jaw(j,-1,z),hi=o.gloss||o.met?.55:.35,sh=o.met||'#fff',
+ W='M2 -21C-20 -35 -76 -35 -100 -13Q-110 1 -96 10Q-40 23 4 13Z',T='M-2 -22Q18 -29 37 -22Q43 -5 37 13Q16 19 0 13Q-5 -4 -2 -22Z',Hd='M33 -20Q52 -25 66 -15Q73 -4 67 9Q51 16 34 12Z',
+ sheen=(d,m)=>o.met2?`<path d="${d}" fill="${o.met2}" opacity="${m}" mask="url(#mk)"/>`:'';
+ return[`<path d="M-90 8Q-40 30 40 12L30 4H-80Z" fill="${l}"/><g class="hd"><g>${horn(...far,mc,.2)}</g>${horn(...near,mc,hi)}${o.ear?`<path d="M34 -16Q38 -31 52 -29Q62 -27 62 -14Z" fill="${c}" stroke="#0006" stroke-width=".8"/>`:""}<path d="${Hd}" fill="${c}"/><path d="${Hd}" fill="url(#bv)"/><path d="M38 -17Q52 -21 62 -13" fill="none" stroke="${sh}" stroke-width="3" opacity=".3" stroke-linecap="round"/><circle cx="59" cy="-5" r="3.6" fill="#0a0806"/><circle cx="60" cy="-6" r="1" fill="#fff9"/><path d="M64 8l9 4l5 -2" stroke="${l}" stroke-width="2.2" fill="none"/></g><path d="${W}" fill="${e}"/>${skin(o,W)}<path d="M-103 -8Q-52 -17 -2 -13" fill="none" stroke="#0009" stroke-width="1.6"/><path d="${W}" fill="url(#bv)"/><path d="M-92 -7Q-50 -28 -8 -23" fill="none" stroke="${sh}" stroke-width="${o.gloss||o.met?6:4}" opacity="${o.gloss||o.met?.34:.2}" stroke-linecap="round"/><path d="M-96 8Q-40 17 2 8" fill="none" stroke="#0007" stroke-width="2"/><path d="${T}" fill="${p}"/>${sheen(T,.4)}${skin({...o,met2:0},T,1)}<path d="${T}" fill="url(#bv)"/><path d="M4 -20Q18 -24 32 -19" fill="none" stroke="${sh}" stroke-width="4" opacity=".3" stroke-linecap="round"/>`,Math.max(...near[0].map(a=>a[0]))+4]}
 const DEF='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bg"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient><linearGradient id="bm"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".4" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><linearGradient id="bv" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><linearGradient id="mg"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="mk" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#mg)"/></mask></defs></svg>';
 document.body.insertAdjacentHTML('beforeend',DEF);
 const api=(k,f,t)=>{const g=k.split(' ')[0],s2=k.split(' ').slice(0,2).join(' '),id=K[s2]?s2:G[g]?g:TR[t]&&G[TR[t]].v!=='P'?TR[t]:f==='L'?'Dorcus':'Heteronychus';if(cache[id])return cache[id];
@@ -221,5 +238,24 @@ const api=(k,f,t)=>{const g=k.split(' ')[0],s2=k.split(' ').slice(0,2).join(' ')
  if(o.v==='P'){const[a,x]=side(o),go=o.kind==='golofa';s=`<g transform="rotate(${go?-28:-58})">${a}</g>`;box=go?[-122,-150,262,260]:x>150?[-88,-178,226,284]:[-86,-146,206,250]}
  else{const r=o.v==='L'?stag(o):rhino(o);s=legs(o)+r.s+wing(o)+thorax(o)+(r.u||'');const z=o.short?.78:o.long?1.18:1,b=Math.max(o.h+8,120*z+18),W=2*(o.w+54*z+6),H=b-r.top;box=[-W/2,r.top,W,H]}
  return cache[id]=`<svg viewBox="${box.map(n1).join(' ')}" aria-hidden="true">${s}</svg>`};
-api.live=k=>side({...K[k]||G[k.split(' ')[0]],bare:1})[0]; // 只有身體，給生態箱用
+// 側面的身體（沒有腳）和角的長度，給生態箱用
+// [角或大顎, 體型大小, 外觀]
+const LIVE={
+'Dynastes hercules':['hercules',1.06,{e:'#b8a63a',spots:9}],
+'Dynastes neptunus':['neptunus',1.04,{e:'#14161f',p:'#10121a',hc:'#0d0e14',met:'#7f95c9'}],
+'Dynastes grantii':['grantii',.92,{e:'#dfe0cc',p:'#c9c9ae',spots:15}],
+'Trypoxylus dichotomus':['dicho',.92,{e:'#7a2a18',p:'#4f1a10',hc:'#35110b',l:'#35110b',gloss:1}],
+'Megasoma elephas':['elephas',1.08,{e:'#b0813a',p:'#94692e',hc:'#2b2018',tex:'hair',texc:'#f0cf86',fat:1.16}],
+'Megasoma actaeon':['actaeon',1.14,{e:'#34373b',p:'#2a2c30',hc:'#1b1c1f',tex:'grain',texc:'#fff',fat:1.24}],
+'Chalcosoma chiron':['chiron',1.02,{e:'#55603a',p:'#14201f',hc:'#0e1615',met:'#c5d79a',fat:1.06}],
+'Eupatorus gracilicornis':['five',.96,{e:'#d99a3e',p:'#120f0e',hc:'#120f0e'}],
+'Golofa porteri':['golofa',.86,{e:'#de8a2c',p:'#c9601f'}],
+'Serrognathus titanus':['titanus',1.14,{e:'#25211f',jz:.98}],
+'Dorcus hopei':['hopei',1.12,{e:'#17161a',met:'#aeb6c8',jz:1.05}],
+'Lucanus formosanus':['elaphus',1.12,{e:'#7a4a28',p:'#4a2d1b',hc:'#3f2618',mc:'#3a1d12',tex:'hair',texc:'#e2bd6c',ear:1,l:'#4a2a18'}],
+'Prosopocoilus girafa':['giraffa',1.12,{e:'#17151a',jz:1.08}],
+'Cyclommatus metallifer':['cyclo',1.04,{e:'#a4672c',p:'#8a5423',hc:'#965c27',mc:'#7a451a',met:'#ffe0a0',l:'#5a3214',jz:1.02}],
+'Phalacrognathus muelleri':['rainbow',1.1,{e:'#17a04e',p:'#8a8a2c',hc:'#1f8a46',met:'#e9ff8c',met2:'#d9234f',l:'#173a28',jz:1.05}],
+'Allotopus rosenbergi':['gold',1.1,{e:'#d9a52f',p:'#c58f22',hc:'#c08a22',mc:'#8a5c16',met:'#fff6c4',l:'#6b4716',jz:1.08}]};
+api.live=k=>{const o=K[k]||G[k.split(' ')[0]],[m,z,x]=LIVE[k],b={...o,p:o.p||o.e,...x};return[...(o.v==='L'?stagSide(b,m):side({...b,hc:x.hc||o.mc||o.hc||b.p,kind:m,bare:1})),z,b.l]};
 return api})();

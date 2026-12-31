@@ -40,7 +40,8 @@ function matches(){const q=$('q').value.trim().toLowerCase().split(/\s+/).filter
  return SP.filter(s=>{if(f&&s.f!==f||g&&s.k.split(' ')[0]!==g||sub&&!s.s.length)return false;
  if(st){const v=spStatus(s);if(st==='none'?v==='now'||v==='done':!keys(s).some(k=>status(k)===st))return false}
  if(!q.length)return true;const h=(s.k+' '+s.z+' '+s.al.join(' ')+' '+gn(s.k.split(' ')[0])+' '+(s.cn||[]).join(' ')+' '+keys(s).map(k=>taxDoc(k)?.zh||'').join(' ')+' '+s.s.map(x=>x[0]+' '+x[2]+' '+(x[6]||[]).join(' ')).join(' ')).toLowerCase();return q.every(w=>h.includes(w))})}
-function atlas(){const m=matches();$('count').textContent=`${m.length.toLocaleString()} 種，${m.reduce((a,s)=>a+s.s.length,0)} 個亞種`;
+const FILT=['q','fam','gen','st'];
+function atlas(){const m=matches();$('clr').hidden=!$('sub').checked&&FILT.every(i=>!$(i).value);$('count').textContent=`${m.length.toLocaleString()} 種，${m.reduce((a,s)=>a+s.s.length,0)} 個亞種`;
  $('grid').innerHTML=m.slice(0,shown).map(s=>{const p=keys(s).map(k=>taxDoc(k)?.photo).find(Boolean);
  return`<article class="card">${pic(s.k,p)}<div><button class="open" data-tax="${esc(s.k)}"><h3>${esc(name(s.k))}</h3>${name(s.k)!==s.k?`<span class="sci">${esc(s.k)}</span>`:''}${prov(s.k)?' '+PV:''}</button><p>${tag(spStatus(s))}</p></div>
  ${s.s.length?`<div class="subs">${s.s.slice(0,5).map(x=>`<button class="${status(s.k+' '+x[0])}" data-tax="${esc(s.k+' '+x[0])}">${esc(taxDoc(s.k+' '+x[0])?.zh||x[2])}</button>`).join('')}${s.s.length>5?`<button data-tax="${esc(s.k)}">還有 ${s.s.length-5} 個</button>`:''}</div>`:''}</article>`}).join('')||'<p class="empty">找不到符合的種類。可以清掉篩選，或用「新增圖鑑沒有的種類」自己加。</p>';
@@ -148,6 +149,7 @@ for(const i of['q','fam','gen','st','sub'])$(i).addEventListener('input',()=>{sh
 for(const i of['dq','db','dt'])$(i).addEventListener('input',diary);
 try{const v=localStorage.getItem('diarySort');if(SORT[v])$('ds').value=v}catch{}
 $('ds').addEventListener('input',()=>{try{localStorage.setItem('diarySort',$('ds').value)}catch{}diary()});
+$('clr').onclick=()=>{for(const i of FILT)$(i).value='';$('sub').checked=false;shown=60;genera();atlas();$('q').focus()};
 $('more').onclick=()=>{shown+=60;atlas()};$('addTax').onclick=newTax;$('addB').onclick=()=>beetleForm();
 $('addL').onclick=()=>{const v=$('db').value,b=v?[{id:v}]:all('beetle').filter(x=>!x.end).sort((a,c)=>(c.at||0)-(a.at||0));if(!b.length){toast('先登錄一隻蟲，才能寫日記。');beetleForm()}else if(b.length===1)beetle(b[0].id);else show({t:'pick',id:''},`<div class="line"><h2 id="dt1">要寫哪一隻？</h2>${X}</div>${b.map(x=>`<div class="row"><button class="open" data-beetle="${esc(x.id)}"><h3>${bTitle(x)}</h3><span class="note">${brief(x)}</span> <span class="sci">${esc(x.key)}</span></button></div>`).join('')}`)};
 $('exp').onclick=async()=>{try{if(local)return await local.backup({app:'beetle-diary',v:1,docs},`beetle-diary-${today()}.json`);await downloads.save({filename:`beetle-diary-${today()}.json`,data:JSON.stringify({app:'beetle-diary',v:1,docs},null,1)})}catch(e){toast('沒有下載。')}};
@@ -168,7 +170,7 @@ const hot=window.claude?.hot;
 async function restore(s){if(!s?.open)return;const o=s.open;({taxon:()=>taxon(o.id),beetle:()=>beetle(o.id),bform:()=>beetleForm(o.id?{id:o.id,...docs[o.id]}:null,o.k),custom:newTax})[o.t]?.();if(open)for(const[i,v]of Object.entries(s.f||{}))if($(i))$(i).value=v}
 hot?.snapshot?.(()=>({open,f:open?Object.fromEntries([...$('dlg').querySelectorAll('input:not([type=file]),select,textarea')].filter(x=>x.id).map(x=>[x.id,x.value])):{},q:$('q').value}));
 async function boot(old){
- try{const[a,b]=await Promise.all(['species.json?v=3','genera.json?v=3'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})));SP=a;GEN=b}catch(e){say('圖鑑名錄讀不到，請重新整理頁面。');return}
+ try{const[a,b]=await Promise.all(['species.json?v=5','genera.json?v=5'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})));SP=a;GEN=b}catch(e){say('圖鑑名錄讀不到，請重新整理頁面。');return}
  for(const s of SP)byKey[s.k]=s;for(const s of SP)for(const v of s.al){const[n,x]=v.split('>');OLD[n]=s.k+(x?' '+x:'')}$('total').textContent=`目前收錄 ${SP.length.toLocaleString()} 種、${SP.reduce((a,s)=>a+s.s.length,0)} 個亞種。`;genera();if(old?.q)$('q').value=old.q;refresh();
  if(!window.claude?.use||document.documentElement.dataset.store==='local'){ // 不在 Claude 裡：紀錄存在這台裝置
   try{local=await localStore()}catch(e){say('這個瀏覽器不讓網頁存資料，紀錄無法儲存。請關掉無痕模式，或換一個瀏覽器。');return}
