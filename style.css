@@ -44,3 +44,4 @@ footer{background:var(--green);color:#d6e6d6;padding-block:28px;font-size:15px}
 .pv{font-size:13px;color:var(--soft);border:1px dashed var(--soft);border-radius:4px;padding:0 5px;white-space:nowrap;font-family:"Noto Sans TC",sans-serif;font-style:normal}
 .no{display:inline-block;min-width:34px;padding:1px 7px;border-radius:6px;text-align:center;font:700 15px/1.5 "Noto Sans TC",sans-serif;background:#ffc533;color:#14251c}.c1{background:#9fd8c4}.c2{background:#f3a58d}.c3{background:#b9c9f0}.c4{background:#dcc2ea}.c5{background:#d5dc8c}
 button[aria-current]:disabled{opacity:1;border-width:3px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick:empty{display:none}.pick button{text-align:start;gap:4px 10px;flex-wrap:wrap}#ferr:empty{display:none}#ferr:not(:empty){margin:0;padding:10px 14px;background:var(--sap);color:#14251c;border-radius:8px}
