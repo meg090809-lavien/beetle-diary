@@ -12,6 +12,7 @@
 <nav class="wrap" aria-label="主要頁面"><a href="#atlas">圖鑑</a><a href="#mine">我的蟲</a><a href="#diary">日記</a></nav></header>
 <p id="notice" class="wrap" role="status">正在讀取你的紀錄…</p>
 <main class="band"><div class="wrap">
+<p id="localNote" class="note" style="margin-bottom:16px" hidden>紀錄存在這台裝置的這個瀏覽器裡，不會同步到其他裝置。請記得到<a href="#mine">我的蟲</a>最下面下載備份。</p>
 <section id="v-atlas">
  <form id="filters" class="bar" onsubmit="return false">
  <label class="grow">搜尋<input id="q" type="search" placeholder="中文名、學名或亞種名" autocomplete="off"></label>
@@ -25,7 +26,7 @@
 <section id="v-mine" hidden>
  <div class="line"><h2>我的蟲</h2><button id="addB" type="button" class="main">新增一隻蟲</button></div><div id="beetles"></div>
  <h2>標記過的種類</h2><div id="marks"></div>
- <h2>備份</h2><p>把所有標記和日記存成一個檔案；換地方或誤刪時可以匯回來。照片不包含在檔案裡。</p>
+ <h2>備份</h2><p id="bkNote">把所有標記和日記存成一個檔案；換地方或誤刪時可以匯回來。照片不包含在檔案裡。</p>
  <div class="acts"><button id="exp" type="button" hidden>下載備份</button><label class="btn">匯入備份<input id="imp" type="file" accept=".json,application/json"></label><span id="impMsg" role="status"></span></div>
 </section>
 <section id="v-diary" hidden>
@@ -36,4 +37,4 @@
 <footer class="band"><div class="wrap"><p>分類名錄以 Catalogue of Life 為主，加上 iNaturalist 與飼養圈常用的亞種；中文名取自 GBIF、台灣物種名錄與中國生物物種名錄等公開資料；標「暫譯」的沒有查到通行中文名，是依學名含義、產地、人名或讀音翻的，可以在種類頁自己改。大部分屬名同樣是暫譯。<span id="total"></span>圖片是參考實物照片畫的雄蟲插圖：常見種類個別繪製，其餘用同屬或同族的代表樣貌，不能當鑑定依據；換上自己的照片後會取代它。</p></div></footer>
 <dialog id="dlg" aria-labelledby="dt1"><div id="body"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="draw.js"></script><script src="tank.js"></script><script src="app.js"></script></body></html>
+<script src="draw.js"></script><script src="tank.js"></script><script src="store.js"></script><script src="app.js"></script></body></html>

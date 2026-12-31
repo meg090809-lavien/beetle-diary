@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const ST={now:'飼養中',done:'養過',want:'想養'},STAGE=['卵','幼蟲 L1','幼蟲 L2','幼蟲 L3','前蛹','蛹','蟄伏','成蟲'],SEX=['未知','公','母','一對','一群'];
 const KIND=['觀察','換土','量體重','餵食','化蛹','羽化','開吃','配對','產卵','孵化','死亡'];
 const SRC=['CB 累代','WD 野生','WF1','不清楚'],opt=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
-let SP=[],GEN={},byKey={},docs={},ready=false,canSave=false,col=null,assets=null,downloads=null,shown=60,open=null;
+let SP=[],GEN={},byKey={},docs={},ready=false,canSave=false,col=null,assets=null,downloads=null,local=null,shown=60,open=null;
 const today=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),tid=k=>'t-'+k.replace(/[^A-Za-z0-9-]+/g,'_');
 const all=k=>Object.entries(docs).filter(([,d])=>d.kind===k).map(([id,d])=>({id,...d}));
@@ -18,8 +18,9 @@ const prov=k=>{k=now(k);if(taxDoc(k)?.zh)return false;const s=spOf(k),w=k.split(
 const PV='<span class="pv">暫譯</span>',gn=g=>(GEN[g]||'').replace('*','');
 let OLD={}; // 舊學名 → 現行學名
 const now=k=>OLD[k]||k,spOf=k=>{k=now(String(k));return byKey[k]||byKey[k.split(' ').slice(0,2).join(' ')]};
+const src=p=>local?local.url(p):'/_blob/'+p;
 const okId=p=>/^[\w.~:@+-]+$/.test(p||'');
-const pic=(k,p)=>`<div class="pic">${okId(p)?`<img src="/_blob/${esc(p)}" alt="${esc(name(k))}" loading="lazy">`:draw(now(k),spOf(k)?.f||'D',spOf(k)?.t)}</div>`;
+const pic=(k,p)=>`<div class="pic">${okId(p)&&src(p)?`<img src="${esc(src(p))}" alt="${esc(name(k))}" loading="lazy">`:draw(now(k),spOf(k)?.f||'D',spOf(k)?.t)}</div>`;
 const tag=v=>v?`<span class="tag ${v}">${ST[v]}</span>`:'';
 let tt;function toast(m){($('dlg').open?$('dlg'):document.body).append($('toast'));$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4500)}
 const busy={};
@@ -59,7 +60,7 @@ function mine(){const bs=all('beetle').sort((a,b)=>(!!(a.end||a.dead))-(!!(b.end
  $('beetles').innerHTML=bs.length?`<div class="grid">${bs.map(b=>{const l=logsOf(b)[0];return`<article class="card">${pic(b.key,b.photo||taxDoc(b.key)?.photo)}<button class="open" data-beetle="${esc(b.id)}"><h3>${bTitle(b)}</h3>${b.name?`<span>${esc(name(b.key))}</span><br>`:''}<span class="sci">${esc(b.key)}</span><p>${tag(b.end||b.dead?'done':'now')} ${esc(b.stage)}，${esc(b.sex)}</p><p class="note">${l?`${esc(l.date)} ${esc(l.type)}`:'還沒有日記'}</p></button></article>`}).join('')}</div>`:'<p class="empty">還沒有登錄任何蟲。按「新增一隻蟲」，或從圖鑑點進某個種類開始飼養。</p>';
  const ms=all('taxon').filter(t=>t.st||t.memo||t.zh).sort((a,b)=>String(a.st).localeCompare(b.st)||a.key.localeCompare(b.key));
  $('marks').innerHTML=ms.map(t=>`<div class="row"><button class="open" data-tax="${esc(t.key)}"><h3>${esc(name(t.key))}</h3><span class="sci">${esc(t.key)}</span></button>${tag(status(t.key))}</div>`).join('')||'<p class="empty">在圖鑑裡標記「想養」或「養過」的種類會列在這裡。</p>'}
-const logHtml=(l,who)=>`<article class="log"><time>${esc(l.date)}</time><button data-dellog="${esc(l.id)}" data-of="${esc(l.b.id)}" aria-label="刪除這筆日記">刪除</button><div>${who?`<button class="open" data-beetle="${esc(l.b.id)}"><strong>${bTitle(l.b)}</strong> <span class="note">${l.b.name?esc(name(l.b.key))+'，':''}${brief(l.b)}</span></button>`:''}<p><strong>${esc(l.type)}</strong>${[[l.g,'g'],[l.mm,'mm'],[l.temp,'°C'],[l.hum,'% 濕度']].filter(x=>x[0]!==''&&x[0]!=null).map(x=>'，'+esc(x[0])+' '+x[1]).join('')}</p>${l.text?`<p>${esc(l.text)}</p>`:''}${okId(l.photo)?`<img src="/_blob/${esc(l.photo)}" alt="日記照片" loading="lazy">`:''}</div></article>`;
+const logHtml=(l,who)=>`<article class="log"><time>${esc(l.date)}</time><button data-dellog="${esc(l.id)}" data-of="${esc(l.b.id)}" aria-label="刪除這筆日記">刪除</button><div>${who?`<button class="open" data-beetle="${esc(l.b.id)}"><strong>${bTitle(l.b)}</strong> <span class="note">${l.b.name?esc(name(l.b.key))+'，':''}${brief(l.b)}</span></button>`:''}<p><strong>${esc(l.type)}</strong>${[[l.g,'g'],[l.mm,'mm'],[l.temp,'°C'],[l.hum,'% 濕度']].filter(x=>x[0]!==''&&x[0]!=null).map(x=>'，'+esc(x[0])+' '+x[1]).join('')}</p>${l.text?`<p>${esc(l.text)}</p>`:''}${okId(l.photo)&&src(l.photo)?`<img src="${esc(src(l.photo))}" alt="日記照片" loading="lazy">`:''}</div></article>`;
 const byNew=(a,b)=>String(b.date).localeCompare(a.date)||(b.at||0)-(a.at||0),zhc=(a,b)=>a.localeCompare(b,'zh-Hant',{numeric:true});
 const heavy=d=>(a,b)=>(a.g>0?0:1)-(b.g>0?0:1)||d*(a.g-b.g||0)||byNew(a,b); // 沒量體重的排最後
 const SORT={new:byNew,old:(a,b)=>-byNew(a,b),added:(a,b)=>(b.at||0)-(a.at||0),
@@ -75,12 +76,14 @@ const X='<button class="x" data-close type="button">關閉</button>';
 const file=(id,t)=>`<label class="full">${t}<input id="${id}" type="file" accept="image/*"${assets?'':' disabled'}></label>`;
 function show(o,html){open=o;$('body').innerHTML=html;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function syns(s,x){const a=s.al.map(v=>v.split('>')).filter(v=>(v[1]||'')===(x||'')).map(v=>v[0]);return a.length?`<p class="note">也曾寫作 <i>${a.slice(0,5).map(esc).join('</i>、<i>')}</i>${a.length>5?` 等 ${a.length} 個`:''}</p>`:''}
+// 以前是這個種的亞種、現在分類上獨立成種的
+function split(s){const a=SP.flatMap(o=>o===s?[]:o.al.filter(v=>v.startsWith(s.k+' ')).slice(0,1).map(v=>`<div class="row"><button class="open" data-tax="${esc(o.k)}"><strong>${esc(name(o.k))}</strong> <span class="sci">${esc(o.k)}</span><br><span class="note">以前的學名 <i>${esc(v.split('>')[0])}</i></span></button></div>`));return a.length?`<h3>以前算亞種，現在是獨立種</h3>${a.join('')}`:''}
 function taxon(k){k=now(k);const s=spOf(k);if(!s)return;const t=taxDoc(k)||{},w=k.split(' '),x=w[2]&&s.s.find(y=>y[0]===w[2]),id=x?x[1]:s.i;
  show({t:'taxon',id:k},`<div class="head">${pic(k,t.photo)}<div><h2 id="dt1">${esc(name(k))}</h2><p class="sci">${esc(k)} ${prov(k)?PV:''}</p>${(x?x[6]:s.cn)?.length?`<p>也叫 ${(x?x[6]:s.cn).map(esc).join('、')}</p>`:''}${(x?x[4]:s.a)?`<p class="note">命名者 ${esc(x?x[4]:s.a)}</p>`:''}
  <p class="note">${s.f==='L'?'鍬形蟲科 Lucanidae':'兜蟲亞科 Dynastinae'}${s.t?' › '+esc(s.t):''}${gn(w[0])?' › '+esc(gn(w[0])):''}</p>${syns(s,w[2])}${x&&x[3]?`<p class="note">${esc(x[3])}</p>`:''}<p id="tst"></p></div>${X}</div>
  <div class="acts" id="tb"></div>
  <p class="acts"><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(k)}">看這種蟲的照片</a>${id?`<a target="_blank" rel="noopener" href="https://www.inaturalist.org/taxa/${Number(id)}">iNaturalist 分布與紀錄</a>`:''}${x?`<button data-tax="${esc(s.k)}" type="button">回到 ${esc(name(s.k))}</button>`:''}</p>
- ${!x&&s.s.length?`<h3>${s.s.length} 個亞種</h3><div id="sl"></div>`:''}
+ ${!x&&s.s.length?`<h3>${s.s.length} 個亞種</h3><div id="sl"></div>`:''}${!x?split(s):''}
  <div id="mine1"></div>
  <h3>整種共用的筆記</h3><form id="f"><label>通用的飼養心得、溫度、食材、產卵布置；單隻的狀況請寫在牠自己的日記<textarea id="memo">${esc(t.memo)}</textarea></label><div class="fields"><label class="full">改中文名（留空就用圖鑑的名稱）<input id="zh" value="${esc(t.zh)}" placeholder="${esc(name(k))}"></label>${file('ph','換成自己的照片')}</div><div class="acts"><button class="main">儲存</button>${s.own&&!all('beetle').some(b=>b.key===s.k)?'<button type="button" class="danger" data-delc>刪除這個自訂種類</button>':''}</div></form>`);live()}
 function beetleForm(b,k){const e=!!b;b=b||{key:k||'',stage:'幼蟲 L3',sex:'未知',src:'CB 累代'};
@@ -142,8 +145,8 @@ try{const v=localStorage.getItem('diarySort');if(SORT[v])$('ds').value=v}catch{}
 $('ds').addEventListener('input',()=>{try{localStorage.setItem('diarySort',$('ds').value)}catch{}diary()});
 $('more').onclick=()=>{shown+=60;atlas()};$('addTax').onclick=newTax;$('addB').onclick=()=>beetleForm();
 $('addL').onclick=()=>{const v=$('db').value,b=v?[{id:v}]:all('beetle').filter(x=>!x.end).sort((a,c)=>(c.at||0)-(a.at||0));if(!b.length){toast('先登錄一隻蟲，才能寫日記。');beetleForm()}else if(b.length===1)beetle(b[0].id);else show({t:'pick',id:''},`<div class="line"><h2 id="dt1">要寫哪一隻？</h2>${X}</div>${b.map(x=>`<div class="row"><button class="open" data-beetle="${esc(x.id)}"><h3>${bTitle(x)}</h3><span class="note">${brief(x)}</span> <span class="sci">${esc(x.key)}</span></button></div>`).join('')}`)};
-$('exp').onclick=async()=>{try{await downloads.save({filename:`beetle-diary-${today()}.json`,data:JSON.stringify({app:'beetle-diary',v:1,docs},null,1)})}catch(e){toast('沒有下載。')}};
-$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text());if(d.app!=='beetle-diary')throw 0}catch(x){$('impMsg').textContent='這不是這個圖鑑的備份檔。';return}
+$('exp').onclick=async()=>{try{if(local)return await local.backup({app:'beetle-diary',v:1,docs},`beetle-diary-${today()}.json`);await downloads.save({filename:`beetle-diary-${today()}.json`,data:JSON.stringify({app:'beetle-diary',v:1,docs},null,1)})}catch(e){toast('沒有下載。')}};
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text());if(d.app!=='beetle-diary')throw 0;if(local&&d.photos)await local.addPhotos(d.photos)}catch(x){$('impMsg').textContent='這不是這個圖鑑的備份檔。';return}
  let n=0,skip=0;for(const[id,x]of Object.entries(d.docs||{})){if(!/^[tbc]-[\w-]+$/.test(id)||!x||!['taxon','beetle','custom'].includes(x.kind)||typeof x.key!=='string')continue;if(docs[id]){skip++;continue}$('impMsg').textContent=`匯入中，第 ${n+1} 筆…`;if(!await save(id,x))break;n++}
  $('impMsg').textContent=`匯入 ${n} 筆${skip?`，${skip} 筆已存在所以保留現有內容`:''}。`};
 function genera(){const f=$('fam').value,v=$('gen').value,g={};for(const s of SP)if(!f||s.f===f){const k=s.k.split(' ')[0];g[k]=(g[k]||0)+1}
@@ -162,7 +165,10 @@ hot?.snapshot?.(()=>({open,f:open?Object.fromEntries([...$('dlg').querySelectorA
 async function boot(old){
  try{const[a,b]=await Promise.all(['species.json','genera.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})));SP=a;GEN=b}catch(e){say('圖鑑名錄讀不到，請重新整理頁面。');return}
  for(const s of SP)byKey[s.k]=s;for(const s of SP)for(const v of s.al){const[n,x]=v.split('>');OLD[n]=s.k+(x?' '+x:'')}$('total').textContent=`目前收錄 ${SP.length.toLocaleString()} 種、${SP.reduce((a,s)=>a+s.s.length,0)} 個亞種。`;genera();if(old?.q)$('q').value=old.q;refresh();
- if(!window.claude?.use){say('現在是瀏覽模式：可以看圖鑑，但紀錄無法儲存。');return}
+ if(!window.claude?.use||document.documentElement.dataset.store==='local'){ // 不在 Claude 裡：紀錄存在這台裝置
+  try{local=await localStore()}catch(e){say('這個瀏覽器不讓網頁存資料，紀錄無法儲存。請關掉無痕模式，或換一個瀏覽器。');return}
+  assets=col=local;$('exp').hidden=false;$('bkNote').textContent='把所有標記、日記和照片存成一個檔案；換手機、換瀏覽器或誤刪時可以匯回來。';
+  $('localNote').hidden=false;canSave=ready=true;say('');await col.onSnapshot(d=>{docs=d;refresh()});restore(old);return}
  const slow=setTimeout(()=>say('還連不上你的紀錄，圖鑑可以先看；連上後會自動出現。'),10000);
  claude.use('downloads').then(d=>{downloads=d;$('exp').hidden=!d});claude.use('assets').then(a=>{assets=a;const p=$('ph');if(p&&a)p.disabled=false});
  const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=await user?.id();

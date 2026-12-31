@@ -168,6 +168,16 @@ for r in sorted(ids.values(),key=lambda r:(r[3],r[4])):
     if n!=c and n not in syn and not has(n):syn[n]=c
     t=next((ids[y][4] for y in r[1].split('/') if y in ids and ids[y][3]=='tribe'),'')
     if t:tr[v[0]][t]+=1
+# 有亞種就一定有指名亞種；來源漏列的補上，拼法不同的（mouhotii）改回種名的拼法
+for x in sp.values():
+    e=x['k'].split()[1]
+    if not x['s'] or e in x['s']:continue
+    v=next((y for y in x['s'] if y.rstrip('i')==e.rstrip('i')),None);old=x['s'].pop(v) if v else [0,'','','']
+    x['s'][e]=[old[0],'指名亞種','',x['a']]
+    if v:
+        for n,c in list(syn.items()):
+            if c==x['k']+' '+v:syn[n]=x['k']+' '+e
+        syn[x['k']+' '+v]=x['k']+' '+e
 for x in sp.values():
     g=x['k'].split()[0]
     if tr[g]:x['t']=tr[g].most_common(1)[0][0]
